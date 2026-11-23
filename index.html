@@ -271,6 +271,7 @@
   .task-row .tn{font-weight:500;line-height:1.5}
   .task-row .tm{display:flex;flex-direction:column;gap:3px;color:var(--muted);font-size:.79rem;line-height:1.4}
   .task-person{font-weight:600;color:var(--text)}
+  .task-row .tm .pill{align-self:flex-start;margin-top:3px}
   .task-due{color:var(--muted);font-variant-numeric:tabular-nums}
   .empty-phase{margin:0;color:var(--muted);font-size:.92rem}
   @media(max-width:700px){
@@ -427,7 +428,7 @@
         </div>
         <div class="hero-meta-item">
           <div class="k">Posledná aktualizácia stránky</div>
-          <div class="v">13. 11. 2026</div>
+          <div class="v">23. 11. 2026</div>
         </div>
       </div>
 
@@ -627,6 +628,16 @@
           <p class="minute-topic">Editor datasetov, administrácia a štatistiky</p>
           <a class="minute-download" href="docs/zapisnica_07.pdf" download="zapisnica_07.pdf">Stiahnuť PDF</a>
         </article>
+        <article class="minute-card">
+          <div class="minute-card-top">
+            <span class="minute-file-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h8"/></svg></span>
+            <span class="minute-file-type">PDF</span>
+          </div>
+          <h3>Zápisnica č. 08</h3>
+          <time datetime="2026-11-20">20. 11. 2026</time>
+          <p class="minute-topic">Súkromné datasety, MongoDB a rozvoj trénovania</p>
+          <a class="minute-download" href="docs/zapisnica_08.pdf" download="zapisnica_08.pdf" aria-label="Stiahnuť zápisnicu číslo 08 vo formáte PDF">Stiahnuť PDF</a>
+        </article>
       </div>
     </div>
   </section>
@@ -637,7 +648,7 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <span>© 2026 TYOLab · Tímový projekt · Aplikovaná informatika</span>
-    <span>Posledná aktualizácia: 13. 11. 2026</span>
+    <span>Posledná aktualizácia: 23. 11. 2026</span>
   </div>
 </footer>
 
@@ -684,6 +695,7 @@
 (function () {
   const SEM_LABEL = { zimny: 'Zimný semester', letny: 'Letný semester' };
   const STATUS_LABEL = { active: 'Prebieha', planned: 'Plánované', done: 'Dokončené' };
+  const TASK_STATUS_LABEL = { done: 'Dokončené', active: 'Pokračuje', planned: 'Zadané' };
 
   /* Fázy vychádzajú z tímových zápisníc.
    Stav fázy neoznačuje každú jej úlohu za dokončenú. */
@@ -992,7 +1004,7 @@
     {
         "id": "p7",
         "sem": "zimny",
-        "status": "active",
+        "status": "done",
         "name": "Editor datasetov, administrácia a štatistiky",
         "date": "13. 11. 2026",
         "iso": "2026-11-13",
@@ -1001,42 +1013,115 @@
             {
                 "name": "Doplniť ďalšie možnosti práce so stĺpcami a ich vlastnosťami v editore.",
                 "who": "M. Kováč, M. Hrušovský",
-                "due": "20. 11. 2026"
+                "due": "20. 11. 2026",
+                "status": "done"
             },
             {
                 "name": "Rozšíriť vytváranie datasetov priamo z prostredia správy laboratórií.",
                 "who": "M. Hrabčák, R. Bajnok",
-                "due": "20. 11. 2026"
+                "due": "20. 11. 2026",
+                "status": "done"
             },
             {
                 "name": "Vylepšiť prehľad štatistických výsledkov a zobrazenie jednotlivých stĺpcov.",
                 "who": "M. Kováč, M. Hrabčák",
-                "due": "20. 11. 2026"
+                "due": "20. 11. 2026",
+                "status": "done"
             },
             {
                 "name": "Dopracovať nadväznosť uloženia datasetu a aktualizácie jeho štatistík.",
                 "who": "M. Hrabčák, M. Kováč",
-                "due": "20. 11. 2026"
+                "due": "20. 11. 2026",
+                "status": "done"
             },
             {
                 "name": "Zjednotiť ovládanie detailu laboratória a správy jeho členov.",
                 "who": "M. Hrušovský, R. Bajnok",
-                "due": "20. 11. 2026"
+                "due": "20. 11. 2026",
+                "status": "done"
             },
             {
                 "name": "Upraviť používateľské informácie a stavové hlásenia pri práci s datasetmi.",
                 "who": "M. Hrušovský, M. Kováč",
-                "due": "20. 11. 2026"
+                "due": "20. 11. 2026",
+                "status": "done"
             },
             {
                 "name": "Pokračovať v príprave trénovacieho modulu AutoGluon na budúce napojenie.",
                 "who": "J. Chabada, M. Kováč",
-                "due": "20. 11. 2026"
+                "due": "20. 11. 2026",
+                "status": "active"
             },
             {
                 "name": "Doplniť dokumentáciu aktuálneho API a hlavných používateľských postupov.",
                 "who": "J. Chabada, M. Hrabčák",
-                "due": "20. 11. 2026"
+                "due": "20. 11. 2026",
+                "status": "done"
+            }
+        ]
+    },
+    {
+        "id": "p8",
+        "sem": "zimny",
+        "status": "active",
+        "name": "Súkromné datasety, správa dát a rozšírenie trénovania",
+        "date": "20. 11. 2026",
+        "iso": "2026-11-20",
+        "source": "08",
+        "tasks": [
+            {
+                "name": "Rozšíriť údaje spoločností o e-mail, kontaktnú osobu, telefón a adresu.",
+                "who": "M. Kováč",
+                "due": "27. 11. 2026",
+                "status": "planned"
+            },
+            {
+                "name": "Doplniť vytváranie a správu súkromných datasetov mimo laboratórií.",
+                "who": "M. Kováč",
+                "due": "4. 12. 2026",
+                "status": "planned"
+            },
+            {
+                "name": "Umožniť publikovanie súkromného datasetu do oprávneného laboratória.",
+                "who": "M. Kováč",
+                "due": "4. 12. 2026",
+                "status": "planned"
+            },
+            {
+                "name": "Po úspešnom nahratí automaticky otvoriť dataset v editore.",
+                "who": "M. Hrušovský",
+                "due": "27. 11. 2026",
+                "status": "planned"
+            },
+            {
+                "name": "Pripraviť ukladanie obsahu datasetov do MongoDB.",
+                "who": "M. Hrabčák",
+                "due": "4. 12. 2026",
+                "status": "planned"
+            },
+            {
+                "name": "Doplniť triedenie a filtrovanie údajov v tabuľkovom zobrazení datasetu.",
+                "who": "M. Hrabčák",
+                "due": "27. 11. 2026",
+                "status": "planned"
+            },
+            {
+                "name": "Zlepšiť štatistické prehľady, grafy, diagramy, vysvetlivky a ich ovládanie.",
+                "who": "M. Hrušovský",
+                "due": "4. 12. 2026",
+                "status": "planned"
+            },
+            {
+                "name": "Prehodnotiť serverové limity a pripraviť front trénovania s Redis.",
+                "who": "R. Bajnok, J. Chabada",
+                "due": "4. 12. 2026",
+                "status": "planned"
+            },
+            {
+                "name": "Rozpracovať Optuna popri AutoGluon a porovnávanie výsledkov modelov.",
+                "who": "R. Bajnok, J. Chabada",
+                "due": "4. 12. 2026",
+                "status": "planned"
             }
         ]
     },
@@ -1071,7 +1156,8 @@
     '<li class="task-row">' +
       '<span class="task-id">' + String(index + 1).padStart(2, '0') + '</span>' +
       '<span class="tn">' + t.name + '</span>' +
-      '<span class="tm"><span class="task-person">' + t.who + '</span><span class="task-due">' + t.due + '</span></span>' +
+      '<span class="tm"><span class="task-person">' + t.who + '</span><span class="task-due">' + t.due + '</span>' +
+      (t.status ? '<span class="pill ' + t.status + '">' + TASK_STATUS_LABEL[t.status] + '</span>' : '') + '</span>' +
     '</li>';
 
   
